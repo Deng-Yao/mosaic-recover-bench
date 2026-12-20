@@ -61,7 +61,7 @@ Practical rule: **never report a single "decoded" string from a small number of 
 
 ## 7. Limits
 
-- Only **pixelation (block-mean) mosaics** are modelled. Gaussian blur, semi-transparent brush strokes, resampling, JPEG compression or a screenshot that was resized are not — resizing changes the effective block phase and blurs block means.
+- The main benchmark and toolkit only model **pixelation (block-mean) mosaics**. Resampling, JPEG compression or a screenshot that was resized change the effective block phase and blur block means; those are not modelled. [`benchmarks/other_masks.py`](../benchmarks/other_masks.py) is a separate small experiment on Gaussian blur and semi-transparent brush strokes (see the README section "Other mask types"): blur decoders know σ, brush decoders know the ink/background extremes, and the study covers one synthetic line only.
 - Fonts must be available locally; the match is only as good as the font guess. WeChat uses different fonts on Windows / macOS / iOS / Android.
-- No language model is bundled. Candidate ranking here is purely pixel-based.
+- No language model is bundled. Candidate ranking here is purely pixel-based; [`benchmarks/context_prior.py`](../benchmarks/context_prior.py) only *simulates* a prior by restricting or listing candidates, it does not add a language model.
 - The whole approach is a research/educational measurement; see the ethics note in the README.

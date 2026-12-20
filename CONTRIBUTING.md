@@ -9,6 +9,8 @@ Thanks for helping! This project measures how much information pixelation mosaic
 - **Other platforms**: QQ, Telegram, DingTalk, Feishu, Slack, Discord chat bubbles (block size, background colour, font, bubble padding).
 - **Half-width / mixed text**: digits, punctuation, English words (the current benchmark uses full-width hanzi only).
 - **More synthetic benchmark tools**: multi-line messages, emoji, centered bubbles, rounded-corner clipping.
+- **Other masks**: blur radii, translucent brush colours/opacities, resampling/JPEG after redaction (extend `benchmarks/other_masks.py`).
+- **Language priors**: larger/other word-frequency lists, real n-gram models or a context-conditioned prior (extend `benchmarks/context_prior.py`, but report the assumptions — a closed candidate list with known alignment is an upper bound).
 - **Docs and visualisations**: README explanations, translations (中文 / 日本語 / 한국어), better plots.
 
 ## Hard rules
@@ -28,7 +30,11 @@ python -m mosaic_recover list my_own_screenshot.png --block 9   # only if you ow
 python benchmarks/run_benchmark.py --trials 30 --sizes 12,14,16,18 --blocks 3,4,5,6,7,9,12,14
 python benchmarks/make_r2_trap.py
 python benchmarks/make_safety_boundary.py
+python benchmarks/make_safety_boundary.py --lang zh
 python benchmarks/font_sweep.py --trials 20 --blocks 3,4,5,6,7,9,12 --size 14
+python benchmarks/context_prior.py --trials 100 --prior-trials 60   # ~2 min
+python benchmarks/other_masks.py                                    # ~15 s
+python examples/make_demo_gif.py                                    # examples/demo.gif
 ```
 
 ## Code pointers
@@ -40,6 +46,14 @@ python benchmarks/font_sweep.py --trials 20 --blocks 3,4,5,6,7,9,12 --size 14
 - `benchmarks/make_r2_trap.py` — the high-R²-but-wrong figure.
 - `benchmarks/make_safety_boundary.py` — the safety-boundary figure (zones + font-size × block-size heatmap).
 - `benchmarks/font_sweep.py` — font sweep across all CJK fonts available locally.
+- `benchmarks/context_prior.py` — random hanzi vs common-word lines vs a closed common-word candidate set at 9 px; word list in `benchmarks/data/common_words_zh.txt`.
+- `benchmarks/other_masks.py` — Gaussian blur, translucent black brush after contrast stretch, 9 px pixelation reference, solid black/crop on the same synthetic line.
+- `examples/make_demo_gif.py` — builds `examples/demo.gif` from real decoder output (Pillow only).
+
+## Environment notes
+
+- Fonts are searched in the usual system font directories. `--fonts-dir DIR` (or the `MOSAIC_FONTS_DIR` environment variable) restricts the search to one directory, which makes tests and benchmarks reproducible with a specific font file (e.g. a downloaded WenQuanYi Zen Hei on CI). Font files themselves are not committed.
+- `python tests/run_tests.py` passes with Microsoft YaHei, Noto Sans CJK SC, or WenQuanYi Zen Hei; the region-detection tests do not depend on a particular font rasterisation.
 
 ## Style
 

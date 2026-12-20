@@ -13,8 +13,8 @@ Our measurements say a pixelation mosaic is a lossy average, not redaction: at s
 ## Don't
 
 - **Pixelation mosaic** (what WeChat's built-in "马赛克" tool does): block means preserve the stroke layout; our benchmark recovers 100% of characters at 3 px blocks, 90% at 5 px, ~half at 7 px.
-- **Gaussian blur**: invertible by deconvolution; also out of scope here but not safe.
-- **Semi-transparent brush / marker**: the underlying pixel values are still in the file and can be extracted by contrast stretching. (A public test found ~96% opacity left recoverable text.)
+- **Gaussian blur**: a lossy filter, not a one-way door. In our synthetic other-masks experiment, blur with σ = 1–2 px was fully recovered (8/8 characters) when the decoder knew σ, and σ = 3 px still got 1/8; a real attacker must estimate σ and the blur radius, but blur is not safe (see the README section "Other mask types" and `results/other_masks.json`).
+- **Semi-transparent brush / marker**: the underlying pixel values are still in the file and can be extracted by contrast stretching. Our synthetic test recovered the line 8/8 from a 90%, 95% and 99% opaque black brush after stretching. (A public test reported ~96% opacity leaving recoverable text.)
 - **Small mosaic blocks "just to be safe"**: smaller blocks are *worse*.
 
 ## Practical checklist before posting a chat screenshot

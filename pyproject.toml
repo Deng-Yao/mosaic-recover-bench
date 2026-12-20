@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mosaic-recover-bench"
-version = "0.1.0"
+version = "1.0.0"
 description = "MosaicLeak: how much Chinese text survives a pixelation mosaic? A reproducible benchmark and template-matching toolkit."
 readme = "README.md"
 license = { text = "MIT" }

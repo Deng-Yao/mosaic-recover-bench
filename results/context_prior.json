@@ -1,0 +1,50 @@
+{
+ "font": "msyh.ttc",
+ "block": 9,
+ "size": 14,
+ "seed": 42,
+ "words_source": "jieba dictionary top-800 two-char hanzi words",
+ "runs": [
+  {
+   "regime": "A_random_hanzi_full_alphabet",
+   "top1": 0.0517,
+   "top5": 0.0833,
+   "exact": 0.0,
+   "n": 100
+  },
+  {
+   "regime": "B_common_word_lines_full_alphabet",
+   "top1": 0.0583,
+   "top5": 0.1217,
+   "exact": 0.0,
+   "n": 100
+  }
+ ],
+ "C_word_prior": [
+  {
+   "N": 30,
+   "prior_size": 30,
+   "trials": 60,
+   "prior_top1": 1.0
+  },
+  {
+   "N": 100,
+   "prior_size": 100,
+   "trials": 60,
+   "prior_top1": 1.0
+  },
+  {
+   "N": 300,
+   "prior_size": 300,
+   "trials": 60,
+   "prior_top1": 1.0
+  },
+  {
+   "N": 800,
+   "prior_size": 800,
+   "trials": 60,
+   "prior_top1": 1.0
+  }
+ ],
+ "seconds": 102.0
+}

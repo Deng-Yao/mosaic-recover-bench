@@ -14,9 +14,11 @@ Outputs
 -------
 results/benchmark.csv              one row per (font, size, block, alignment)
 results/benchmark_summary.json     same data + metadata
-results/figures/boundary_curve.png accuracy vs block size (the headline plot)
 results/figures/examples.png       original vs mosaic for several block sizes
-results/figures/r2_trap.png        same mosaic under many fonts: all R^2 > 0.99
+
+The headline figure (safety_boundary.png, plus a Chinese edition) is drawn
+separately from results/benchmark_summary.json by make_safety_boundary.py;
+the R^2-trap figure is drawn by make_r2_trap.py.
 """
 from __future__ import annotations
 
@@ -33,7 +35,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from mosaic_recover import (FontSpec, TemplateBank, find_font, find_any_cjk_font, make_line,
+from mosaic_recover import (FontSpec, TemplateBank, find_any_cjk_font, make_line,
                             decode_line, decode, gb2312_level1)
 
 DEFAULT_SIZE = 14
@@ -122,44 +124,13 @@ def bench_searched_alignment(alphabet, font_path, size, blocks, trials, nchar, s
     return rows
 
 
-def make_figures(alphabet, font_path, summary, outdir: Path):
+def make_figures(alphabet, font_path, outdir: Path):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from matplotlib import font_manager
     from PIL import Image, ImageDraw
 
-    # try to get a CJK font for graph labels; fall back to English labels only
-    prop = None
-    for name in ("Microsoft YaHei", "SimHei", "DengXian", "Noto Sans CJK SC", "WenQuanYi Zen Hei"):
-        try:
-            prop = font_manager.FontProperties(fname=font_manager.findfont(name, fallback_to_default=False))
-            break
-        except Exception:
-            continue
-
-    # ---- 1) boundary curve -------------------------------------------------
-    fig, ax = plt.subplots(figsize=(7.4, 4.3), dpi=150)
-    known = [r for r in summary["runs"] if r["alignment"] == "known" and r["size"] == DEFAULT_SIZE]
-    known.sort(key=lambda r: r["block"])
-    xs = [r["block"] for r in known]
-    ax.plot(xs, [r["top1"] * 100 for r in known], "o-", color="#d62728", lw=2.2, label="top-1 char accuracy")
-    ax.plot(xs, [r["top5"] * 100 for r in known], "s--", color="#1f77b4", lw=1.6, label="top-5 char accuracy")
-    ax.plot(xs, [r["exact"] * 100 for r in known], "^:", color="#2ca02c", lw=1.6, label="whole line exact")
-    for r in known:
-        ax.annotate(f"{r['top1'] * 100:.1f}%", (r["block"], r["top1"] * 100), textcoords="offset points",
-                    xytext=(0, 9), ha="center", fontsize=8, color="#d62728")
-    ax.set_xlabel("mosaic block size B (px)")
-    ax.set_ylabel("accuracy (%)")
-    ax.set_title(f"How much survives pixelation?  MS YaHei {DEFAULT_SIZE}px, {NCHAR} random GB2312 hanzi / line")
-    ax.set_ylim(-3, 112)
-    ax.grid(alpha=0.3)
-    ax.legend(loc="center right", fontsize=8)
-    fig.tight_layout()
-    fig.savefig(outdir / "boundary_curve.png")
-    plt.close(fig)
-
-    # ---- 2) examples --------------------------------------------------------
+    # ---- 1) examples: original vs mosaic -----------------------------------
     spec = FontSpec(font_path, 0, DEFAULT_SIZE)
     sample = "本月团队发了奖金"
     blocks = [3, 5, 7, 9, 12]
@@ -183,40 +154,6 @@ def make_figures(alphabet, font_path, summary, outdir: Path):
     fig.tight_layout(h_pad=0.35)
     fig.savefig(outdir / "examples.png")
     plt.close(fig)
-
-    # ---- 3) R^2 trap -------------------------------------------------------
-    spec14 = FontSpec(font_path, 0, 14)
-    line = make_line("祝你明天面试顺利", 9, spec14, pen_x=5, ytop=6)
-    cand_fonts = []
-    for name in ("msyh.ttc", "msyhbd.ttc", "simhei.ttf", "Deng.ttf", "simsun.ttc"):
-        p = find_font(name)
-        if p:
-            cand_fonts.append((Path(p).name, p))
-    rows = []
-    for name, p in cand_fonts[:4]:
-        for size in (14, 15, 16):
-            sp = FontSpec(p, 0, size)
-            bk = TemplateBank(sp, alphabet)
-            res = decode_line(line, bk, beam=3, topk=5)
-            rows.append((f"{name} {size}px", res.text, res.r2, res.k))
-    rows.sort(key=lambda r: -r[2])
-    shown = rows[:6]
-    fig, ax = plt.subplots(figsize=(8.6, 0.44 * len(shown) + 1.0), dpi=150)
-    ax.set_xlim(0, 10)
-    ax.set_ylim(0, len(shown) + 1)
-    ax.set_axis_off()
-    head = f"truth (hidden): {line.text}      mosaic: 9x9px blocks, only {line.region.rows * line.region.cols} block means"
-    ax.text(0.05, len(shown) + 0.4, head, fontsize=9, fontproperties=prop)
-    for i, (label, txt, r2, k) in enumerate(shown):
-        y = len(shown) - i - 0.3
-        ax.text(0.05, y, label, fontsize=8.5, va="center")
-        ax.text(2.6, y, txt, fontsize=12, va="center", fontproperties=prop)
-        ax.text(6.6, y, f"R^2 = {r2:.4f}   K = {k:.0f}", fontsize=8.5, va="center", color="#b22222")
-    ax.set_title("High R^2 is not recovery: six equally good fits, six different 'answers'", fontsize=10)
-    fig.tight_layout()
-    fig.savefig(outdir / "r2_trap.png")
-    plt.close(fig)
-
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -260,7 +197,7 @@ def main(argv=None):
     print("saved results/benchmark.csv, results/benchmark_summary.json")
     if not args.no_figures:
         try:
-            make_figures(alphabet, font_path, summary, out / "figures")
+            make_figures(alphabet, font_path, out / "figures")
             print("saved figures in results/figures/")
         except Exception as e:  # pragma: no cover
             print("figure generation failed:", type(e).__name__, e)

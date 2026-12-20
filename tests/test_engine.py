@@ -30,6 +30,24 @@ def test_gb2312_level1_size():
     assert "啊" in han and "座" in han
 
 
+def test_region_detection_finds_handcrafted_mosaic():
+    """Detector geometry is exact on a mosaic built from explicit block values.
+
+    This test does not depend on how a particular font / Pillow / FreeType
+    build rasterises glyphs: the image is painted block by block.
+    """
+    block, size = 9, 160
+    bg, ink_blocks = 238, {(2, 3), (2, 4), (2, 5), (3, 4), (3, 5), (3, 6), (4, 5)}
+    img = np.full((size, size, 3), 250, dtype=np.uint8)
+    for r in range(size // block):
+        for c in range(size // block):
+            v = 150 if (r, c) in ink_blocks else bg
+            img[r * block:(r + 1) * block, c * block:(c + 1) * block] = v
+    regions, info = detect_mosaic_regions(img, block=block, bg_value=float(bg), ink_sign=-1)
+    assert [(r.x0, r.y0, r.rows, r.cols) for r in regions] == [(3 * block, 2 * block, 3, 4)]
+    assert info["ink_cells"] == len(ink_blocks)
+
+
 def test_block_mean_model_is_exact():
     """For a synthetic block-mean mosaic, the true characters fit with R^2 ~ 1 and
     are recovered exactly at 3px blocks."""
@@ -43,7 +61,13 @@ def test_block_mean_model_is_exact():
 
 
 def test_region_detection_finds_synthetic_mosaic():
-    """The block-mean mosaic of a synthetic dark-text line is detected as a region."""
+    """The block-mean mosaic of a synthetic dark-text line is detected as a region.
+
+    Glyph pixel footprints differ slightly between fonts and Pillow versions, so
+    the expected box is computed from the rounded image itself rather than from
+    the pre-quantisation ``reg`` geometry.  A faint edge block may round back to
+    the background value and then correctly is not reported as ink.
+    """
     spec = _spec()
     line = make_line("今天天气不错", 9, spec, pen_x=6, ytop=6)
     reg = line.region
@@ -52,9 +76,16 @@ def test_region_detection_finds_synthetic_mosaic():
         for c in range(reg.cols):
             v = int(round(reg.values[r, c]))
             img[reg.y0 + r * 9: reg.y0 + r * 9 + 9, reg.x0 + c * 9: reg.x0 + c * 9 + 9] = v
+    # Independent oracle: bounding box of blocks whose rounded value is ink.
+    rows, cols = img.shape[0] // 9, img.shape[1] // 9
+    grid = img[:rows * 9:9, :cols * 9:9, 0].astype(np.float32)
+    rr, cc = np.nonzero(grid <= 238 - 2.5)
+    assert len(rr) >= 2, "synthetic line produced no detectable ink blocks"
+    expected = (int(cc.min()) * 9, int(rr.min()) * 9, int(rr.max() - rr.min() + 1),
+                int(cc.max() - cc.min() + 1))
     regions, info = detect_mosaic_regions(img, block=9, bg_value=238.0, ink_sign=-1)
-    assert any(rr.x0 == reg.x0 and rr.y0 == reg.y0 and rr.rows == reg.rows and rr.cols == reg.cols
-               for rr in regions), [(r.x0, r.y0, r.rows, r.cols) for r in regions]
+    got = [(r.x0, r.y0, r.rows, r.cols) for r in regions]
+    assert expected in got, (expected, got)
 
 
 def test_small_blocks_recover_large_blocks_do_not():

@@ -1,0 +1,96 @@
+{
+ "text": "本月团队发了奖金",
+ "font": "msyh.ttc",
+ "size": 14,
+ "seconds": 11.9,
+ "rows": [
+  {
+   "case": "gaussian_blur_sigma1.0",
+   "pred": "本月团队发了奖金",
+   "r2": 0.7629,
+   "k": 213.0,
+   "top1_chars": 8,
+   "top5_chars": 8,
+   "n_cells": 8,
+   "sigma": 1.0
+  },
+  {
+   "case": "gaussian_blur_sigma2.0",
+   "pred": "本月团队发了奖金",
+   "r2": 0.5048,
+   "k": 213.0,
+   "top1_chars": 8,
+   "top5_chars": 8,
+   "n_cells": 8,
+   "sigma": 2.0
+  },
+  {
+   "case": "gaussian_blur_sigma3.0",
+   "pred": "手高图际虽了医基",
+   "r2": 0.3544,
+   "k": 181.9,
+   "top1_chars": 1,
+   "top5_chars": 2,
+   "n_cells": 8,
+   "sigma": 3.0
+  },
+  {
+   "case": "translucent_brush_90pct",
+   "pred": "本月团队发了奖金",
+   "r2": 0.9995,
+   "k": 210.6,
+   "top1_chars": 8,
+   "top5_chars": 8,
+   "n_cells": 8,
+   "opacity": 0.9
+  },
+  {
+   "case": "translucent_brush_95pct",
+   "pred": "本月团队发了奖金",
+   "r2": 0.9984,
+   "k": 209.4,
+   "top1_chars": 8,
+   "top5_chars": 8,
+   "n_cells": 8,
+   "opacity": 0.95
+  },
+  {
+   "case": "translucent_brush_99pct",
+   "pred": "本月团队发了奖金",
+   "r2": 0.9315,
+   "k": 189.0,
+   "top1_chars": 8,
+   "top5_chars": 8,
+   "n_cells": 8,
+   "opacity": 0.99
+  },
+  {
+   "case": "pixelation_9px_reference",
+   "pred": "司子融社货飞奖喜",
+   "r2": 0.997,
+   "k": 205.1,
+   "top1_chars": 1,
+   "top5_chars": 4,
+   "n_cells": 8
+  },
+  {
+   "case": "solid_black_100pct",
+   "pred": "(unrecoverable: no original pixels)",
+   "r2": 0.0,
+   "k": 0.0,
+   "top1_chars": 0,
+   "top5_chars": 0,
+   "n_cells": 8,
+   "opacity": 1.0
+  },
+  {
+   "case": "crop",
+   "pred": "(unrecoverable: region removed)",
+   "r2": 0.0,
+   "k": 0.0,
+   "top1_chars": 0,
+   "top5_chars": 0,
+   "n_cells": 8
+  }
+ ]
+}

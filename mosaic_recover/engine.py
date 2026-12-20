@@ -93,18 +93,28 @@ DEFAULT_FONTS = [
 
 
 FONT_FALLBACKS = ["msyh.ttc", "msyh.ttf", "simhei.ttf", "Deng.ttf", "simsun.ttc",
-                  "NotoSansCJK-Regular.ttc", "NotoSansSC-Regular.otf", "wqy-zenhei.ttc",
-                  "wqy-microhei.ttc", "PingFang.ttc"]
+                  "NotoSansCJK-Regular.ttc", "NotoSansCJKsc-Regular.otf", "NotoSansSC-Regular.otf",
+                  "NotoSansCJK-Regular.otf", "SourceHanSansSC-Regular.otf",
+                  "wqy-zenhei.ttc", "wqy-microhei.ttc", "PingFang.ttc"]
 
 
 def find_font(name: str, fonts_dir: str | None = None) -> str | None:
-    """Search common font directories (recursively) for a font file."""
-    cands = []
+    """Search common font directories (recursively) for a font file.
+
+    If the environment variable MOSAIC_FONTS_DIR is set it is searched first
+    (handy on CI machines and for testing with a specific font set).
+    """
+    import os
+    env_dir = os.environ.get("MOSAIC_FONTS_DIR")
     if fonts_dir:
-        cands.append(Path(fonts_dir))
-    cands += [Path(r"C:\Windows\Fonts"), Path("/usr/share/fonts"), Path("/usr/local/share/fonts"),
-              Path.home() / ".fonts", Path.home() / ".local/share/fonts",
-              Path.home() / "Library" / "Fonts", Path("/System/Library/Fonts")]
+        cands = [Path(fonts_dir)]
+    elif env_dir:
+        # explicit override: use ONLY this directory (reproducible tests / CI)
+        cands = [Path(env_dir)]
+    else:
+        cands = [Path(r"C:\Windows\Fonts"), Path("/usr/share/fonts"), Path("/usr/local/share/fonts"),
+                 Path.home() / ".fonts", Path.home() / ".local/share/fonts",
+                 Path.home() / "Library" / "Fonts", Path("/System/Library/Fonts")]
     for d in cands:
         p = d / name
         if p.exists():

@@ -1,0 +1,10 @@
+case,pred,r2,k,top1_chars,top5_chars,n_cells
+gaussian_blur_sigma1.0,本月团队发了奖金,0.7629,213.0,8,8,8
+gaussian_blur_sigma2.0,本月团队发了奖金,0.5048,213.0,8,8,8
+gaussian_blur_sigma3.0,手高图际虽了医基,0.3544,181.9,1,2,8
+translucent_brush_90pct,本月团队发了奖金,0.9995,210.6,8,8,8
+translucent_brush_95pct,本月团队发了奖金,0.9984,209.4,8,8,8
+translucent_brush_99pct,本月团队发了奖金,0.9315,189.0,8,8,8
+pixelation_9px_reference,司子融社货飞奖喜,0.997,205.1,1,4,8
+solid_black_100pct,(unrecoverable: no original pixels),0.0,0.0,0,0,8
+crop,(unrecoverable: region removed),0.0,0.0,0,0,8
