@@ -46,7 +46,7 @@ python -m mosaic_recover demo --block 3,5,7,9,12
 # reproduce the benchmark + figures (takes ~4 min on a laptop)
 python benchmarks/run_benchmark.py --trials 30 --sizes 12,14,16,18 --blocks 3,4,5,6,7,9,12,14
 python benchmarks/make_r2_trap.py
-python benchmarks/make_safety_boundary.py
+python benchmarks/make_safety_boundary.py            # English figure; add --lang zh for safety_boundary_zh.png
 
 # font sweep: 9 fonts x 7 block sizes, 14 px, 20 lines/setting (~2 min)
 python benchmarks/font_sweep.py --trials 20 --blocks 3,4,5,6,7,9,12 --size 14
@@ -180,12 +180,6 @@ examples/            demo images generated purely from synthetic text
 ## Scope & ethics
 
 This is a **measurement and education** project: to quantify how much information pixelation leaves, to show why "R² = 0.999" is not a recovered message, and to help people pick safe redaction. Use it only on images you own or have explicit permission to test. Do not use it to read other people's private messages. Contributions of new fonts, sizes and platforms are welcome — synthetic data only, please (see [`CONTRIBUTING.md`](CONTRIBUTING.md)).
-
-## 中文简介
-
-**MosaicLeak** 量化“像素化马赛克到底还剩下多少信息”。对合成中文文本做精确 B×B 块平均马赛克后，用字形模板匹配 + 束搜索还原：块 ≤5 px 几乎可逐字还原，7 px 约一半，**9 px 时逐字仅 6%、整句 0/30**，≥12 px 归零。并给出“R² 陷阱”演示：同一张 9 px 马赛克在多种字体下都能拟合到 R²>0.995，却给出八个互不相同、全部错误的“答案”。仓库还记录了两张真实微信截图（浅色 / 深色）**未能还原**的负结果。防护请用不透明纯色块或直接裁剪，不要再用马赛克。
-
-完整中文版：[**README.zh-CN.md**](README.zh-CN.md) · 安全边界图：[safety_boundary.png](results/figures/safety_boundary.png) · 字体扫描：[font_sweep.csv](results/font_sweep.csv)
 
 ## License
 

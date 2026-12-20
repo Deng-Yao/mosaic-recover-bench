@@ -5,7 +5,7 @@
 **像素化马赛克到底还剩下多少中文信息？** 一个可复现的基准与工具包：量化“马赛克能挡住什么”，并展示为什么“拟合得分很高”不等于“还原出了原文”。
 
 <p align="center">
-  <img src="results/figures/safety_boundary.png" alt="马赛克安全边界：块越大越安全，字越大越危险" width="820">
+  <img src="results/figures/safety_boundary_zh.png" alt="马赛克安全边界：块越大越安全，字越大越危险" width="820">
 </p>
 
 > 微软雅黑 14px，每行 6 个随机 GB2312 一级汉字，每档 30 行，精确 B×B 块平均马赛克。解码器已知精确笔位（最好情况）。原始数据见 [`results/benchmark.csv`](results/benchmark.csv)。
@@ -47,7 +47,7 @@ python -m mosaic_recover demo --block 3,5,7,9,12
 # 复现基准 + 三张图（笔记本约 4 分钟）
 python benchmarks/run_benchmark.py --trials 30 --sizes 12,14,16,18 --blocks 3,4,5,6,7,9,12,14
 python benchmarks/make_r2_trap.py
-python benchmarks/make_safety_boundary.py
+python benchmarks/make_safety_boundary.py            # 英文图；加 --lang zh 生成中文版 safety_boundary_zh.png
 
 # 字体扫描（约 2 分钟）
 python benchmarks/font_sweep.py --trials 20 --blocks 3,4,5,6,7,9,12 --size 14
