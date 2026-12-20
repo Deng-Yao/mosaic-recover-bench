@@ -1,0 +1,1276 @@
+{
+ "font": "msyh.ttc",
+ "default_size": 14,
+ "nchar": 6,
+ "trials_known": 30,
+ "trials_searched": 8,
+ "alphabet": "GB2312 level-1 hanzi (3755)",
+ "seed": 100,
+ "seconds": 210.4,
+ "runs": [
+  {
+   "font": "msyh.ttc",
+   "size": 12,
+   "block": 3,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 1.0,
+   "top5": 1.0,
+   "top15": 1.0,
+   "exact": 1.0,
+   "cols": 25,
+   "examples": [
+    {
+     "text": "狞约停晒恕剑",
+     "pred": "狞约停晒恕剑",
+     "r2": 1.0,
+     "blocks": 125,
+     "cols": 25
+    },
+    {
+     "text": "拙铝需迢法侩",
+     "pred": "拙铝需迢法侩",
+     "r2": 1.0,
+     "blocks": 120,
+     "cols": 24
+    },
+    {
+     "text": "辈俐声杭乡抿",
+     "pred": "辈俐声杭乡抿",
+     "r2": 1.0,
+     "blocks": 100,
+     "cols": 25
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 12,
+   "block": 4,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 0.9889,
+   "top5": 0.9889,
+   "top15": 1.0,
+   "exact": 0.9667,
+   "cols": 19,
+   "examples": [
+    {
+     "text": "舜吕唾曰麓吃",
+     "pred": "舜吕唾曰麓吃",
+     "r2": 1.0,
+     "blocks": 57,
+     "cols": 19
+    },
+    {
+     "text": "烧莫特缔惹券",
+     "pred": "烧莫特缔惹券",
+     "r2": 1.0,
+     "blocks": 76,
+     "cols": 19
+    },
+    {
+     "text": "步海赁惕辞甚",
+     "pred": "沧悔赁惕辞甚",
+     "r2": 0.99535,
+     "blocks": 57,
+     "cols": 19
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 12,
+   "block": 5,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 0.6389,
+   "top5": 0.7,
+   "top15": 0.7444,
+   "exact": 0.4333,
+   "cols": 16,
+   "examples": [
+    {
+     "text": "锨诀貌声鹅儿",
+     "pred": "徊沿禽沼渡儿",
+     "r2": 0.99517,
+     "blocks": 48,
+     "cols": 16
+    },
+    {
+     "text": "脐沫随久统又",
+     "pred": "烬卡堪少叔又",
+     "r2": 0.99113,
+     "blocks": 45,
+     "cols": 15
+    },
+    {
+     "text": "斌粱弗煮敌怔",
+     "pred": "斌粱弗煮敌怔",
+     "r2": 1.0,
+     "blocks": 45,
+     "cols": 15
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 12,
+   "block": 6,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 0.6444,
+   "top5": 0.7167,
+   "top15": 0.7889,
+   "exact": 0.5,
+   "cols": 13,
+   "examples": [
+    {
+     "text": "谐掏遣斜征滴",
+     "pred": "谐掏遣斜征滴",
+     "r2": 1.0,
+     "blocks": 39,
+     "cols": 13
+    },
+    {
+     "text": "朱款碳因椭区",
+     "pred": "朱款碳因椭区",
+     "r2": 1.0,
+     "blocks": 39,
+     "cols": 13
+    },
+    {
+     "text": "最蛆蚊判距街",
+     "pred": "碱溶枝沽狙沧",
+     "r2": 0.99542,
+     "blocks": 39,
+     "cols": 13
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 12,
+   "block": 7,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 0.1389,
+   "top5": 0.2,
+   "top15": 0.3,
+   "exact": 0.0,
+   "cols": 11,
+   "examples": [
+    {
+     "text": "阅抗功傍唯半",
+     "pred": "涂约北伶绚下",
+     "r2": 0.99902,
+     "blocks": 22,
+     "cols": 11
+    },
+    {
+     "text": "学课闽孺借屁",
+     "pred": "学课践首氓壳",
+     "r2": 0.99954,
+     "blocks": 22,
+     "cols": 11
+    },
+    {
+     "text": "发利善浑闺搐",
+     "pred": "淖勿着诣油馏",
+     "r2": 0.99783,
+     "blocks": 33,
+     "cols": 11
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 12,
+   "block": 9,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 0.0167,
+   "top5": 0.0444,
+   "top15": 0.0722,
+   "exact": 0.0,
+   "cols": 9,
+   "examples": [
+    {
+     "text": "候确峦洲溃经",
+     "pred": "姆糠培专熄迄",
+     "r2": 0.9996,
+     "blocks": 27,
+     "cols": 9
+    },
+    {
+     "text": "呛诧轰验淮癣",
+     "pred": "对卞肉让卡吃",
+     "r2": 0.99793,
+     "blocks": 27,
+     "cols": 9
+    },
+    {
+     "text": "但侥托徐尺咀",
+     "pred": "但淘浅浴曰距",
+     "r2": 0.99941,
+     "blocks": 27,
+     "cols": 9
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 12,
+   "block": 12,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 0.0389,
+   "top5": 0.05,
+   "top15": 0.0667,
+   "exact": 0.0333,
+   "cols": 7,
+   "examples": [
+    {
+     "text": "默居郁良汾盔",
+     "pred": "酬魔溯姜专澳",
+     "r2": 0.99993,
+     "blocks": 14,
+     "cols": 7
+    },
+    {
+     "text": "咱惧蹭聋桥话",
+     "pred": "讨汽巩匀气穴",
+     "r2": 0.99931,
+     "blocks": 14,
+     "cols": 7
+    },
+    {
+     "text": "蹄庆木奄汝近",
+     "pred": "糟卞土涛堆上",
+     "r2": 0.99903,
+     "blocks": 14,
+     "cols": 7
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 12,
+   "block": 14,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 0.0,
+   "top5": 0.0056,
+   "top15": 0.0333,
+   "exact": 0.0,
+   "cols": 6,
+   "examples": [
+    {
+     "text": "雏捣复吠坚楼",
+     "pred": "厩湾澜兴油刨",
+     "r2": 0.99984,
+     "blocks": 12,
+     "cols": 6
+    },
+    {
+     "text": "包驭驰捏樟刹",
+     "pred": "诲禄润洞侗盒",
+     "r2": 0.99994,
+     "blocks": 12,
+     "cols": 6
+    },
+    {
+     "text": "蝴赡桔窟痒壮",
+     "pred": "颧篇氢灌诸江",
+     "r2": 0.99991,
+     "blocks": 12,
+     "cols": 6
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 14,
+   "block": 3,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 1.0,
+   "top5": 1.0,
+   "top15": 1.0,
+   "exact": 1.0,
+   "cols": 29,
+   "examples": [
+    {
+     "text": "合妊垂巨廷黑",
+     "pred": "合妊垂巨廷黑",
+     "r2": 1.0,
+     "blocks": 145,
+     "cols": 29
+    },
+    {
+     "text": "夺瀑乾推朴柬",
+     "pred": "夺瀑乾推朴柬",
+     "r2": 1.0,
+     "blocks": 145,
+     "cols": 29
+    },
+    {
+     "text": "侨晕业赚蓝句",
+     "pred": "侨晕业赚蓝句",
+     "r2": 1.0,
+     "blocks": 145,
+     "cols": 29
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 14,
+   "block": 4,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 0.9667,
+   "top5": 0.9778,
+   "top15": 0.9889,
+   "exact": 0.9,
+   "cols": 21,
+   "examples": [
+    {
+     "text": "隔碰还算钟鞘",
+     "pred": "隔碰还算钟鞘",
+     "r2": 1.0,
+     "blocks": 84,
+     "cols": 21
+    },
+    {
+     "text": "煞尿出禾莽医",
+     "pred": "煞尿出禾莽医",
+     "r2": 1.0,
+     "blocks": 88,
+     "cols": 22
+    },
+    {
+     "text": "谭滥裁淫告眠",
+     "pred": "谭滥裁淫舆桶",
+     "r2": 0.99225,
+     "blocks": 84,
+     "cols": 21
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 14,
+   "block": 5,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 0.9,
+   "top5": 0.9333,
+   "top15": 0.9444,
+   "exact": 0.7667,
+   "cols": 17,
+   "examples": [
+    {
+     "text": "接渝潘诱拿刺",
+     "pred": "接渝潘诱拿刺",
+     "r2": 1.0,
+     "blocks": 68,
+     "cols": 17
+    },
+    {
+     "text": "遮渍浮佐喉心",
+     "pred": "遮渍浮佐喉心",
+     "r2": 1.0,
+     "blocks": 51,
+     "cols": 17
+    },
+    {
+     "text": "谎雏沸偷封锤",
+     "pred": "谎雏沸偷封锤",
+     "r2": 1.0,
+     "blocks": 54,
+     "cols": 18
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 14,
+   "block": 6,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 0.6444,
+   "top5": 0.6889,
+   "top15": 0.75,
+   "exact": 0.4,
+   "cols": 15,
+   "examples": [
+    {
+     "text": "日袋同肃恃幕",
+     "pred": "日袋同肃恃幕",
+     "r2": 1.0,
+     "blocks": 45,
+     "cols": 15
+    },
+    {
+     "text": "姐绩忆饺逢衡",
+     "pred": "姐便记您逢衡",
+     "r2": 0.9975,
+     "blocks": 45,
+     "cols": 15
+    },
+    {
+     "text": "徊稠酚谭愉抑",
+     "pred": "完赎彭虎悦仰",
+     "r2": 0.99738,
+     "blocks": 45,
+     "cols": 15
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 14,
+   "block": 7,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 0.5167,
+   "top5": 0.6333,
+   "top15": 0.7,
+   "exact": 0.3333,
+   "cols": 13,
+   "examples": [
+    {
+     "text": "怂仁暇趣购瘤",
+     "pred": "总欠晶瞩概睡",
+     "r2": 0.99819,
+     "blocks": 39,
+     "cols": 13
+    },
+    {
+     "text": "操憾遂璃灿旭",
+     "pred": "撵诲误阔伯旭",
+     "r2": 0.99946,
+     "blocks": 39,
+     "cols": 13
+    },
+    {
+     "text": "赐日久喳濒捕",
+     "pred": "赐日夕碴濒捕",
+     "r2": 0.99883,
+     "blocks": 39,
+     "cols": 13
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 14,
+   "block": 9,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 0.0611,
+   "top5": 0.1056,
+   "top15": 0.1833,
+   "exact": 0.0,
+   "cols": 10,
+   "examples": [
+    {
+     "text": "拧躁桩囤启数",
+     "pred": "灼饵旋篷涧综",
+     "r2": 0.99921,
+     "blocks": 20,
+     "cols": 10
+    },
+    {
+     "text": "杂反方贼队恨",
+     "pred": "涵靠神哩彭播",
+     "r2": 0.99928,
+     "blocks": 20,
+     "cols": 10
+    },
+    {
+     "text": "鲜予灵爬绘邵",
+     "pred": "时书飞词令尽",
+     "r2": 0.99874,
+     "blocks": 20,
+     "cols": 10
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 14,
+   "block": 12,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 0.0056,
+   "top5": 0.0167,
+   "top15": 0.05,
+   "exact": 0.0,
+   "cols": 8,
+   "examples": [
+    {
+     "text": "豪啄茵借慎议",
+     "pred": "气飞飞上九卜",
+     "r2": 0.99879,
+     "blocks": 8,
+     "cols": 8
+    },
+    {
+     "text": "暂疲铡乖提迎",
+     "pred": "乌涤宅卡乞尖",
+     "r2": 0.99933,
+     "blocks": 16,
+     "cols": 8
+    },
+    {
+     "text": "侄柿园够扁诽",
+     "pred": "以儿汛上齐从",
+     "r2": 0.99874,
+     "blocks": 16,
+     "cols": 8
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 14,
+   "block": 14,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 0.0389,
+   "top5": 0.05,
+   "top15": 0.0556,
+   "exact": 0.0333,
+   "cols": 6,
+   "examples": [
+    {
+     "text": "贮借馈绚腑给",
+     "pred": "斗衫代次武分",
+     "r2": 0.9998,
+     "blocks": 12,
+     "cols": 6
+    },
+    {
+     "text": "溅息裁哎触决",
+     "pred": "诌乌乌马弓斗",
+     "r2": 0.99947,
+     "blocks": 14,
+     "cols": 7
+    },
+    {
+     "text": "筛刊陋吭羞厨",
+     "pred": "诌门泊讥涧没",
+     "r2": 0.99924,
+     "blocks": 14,
+     "cols": 7
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 16,
+   "block": 3,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 1.0,
+   "top5": 1.0,
+   "top15": 1.0,
+   "exact": 1.0,
+   "cols": 32,
+   "examples": [
+    {
+     "text": "与形虱庆咸件",
+     "pred": "与形虱庆咸件",
+     "r2": 1.0,
+     "blocks": 160,
+     "cols": 32
+    },
+    {
+     "text": "挟佃您浓轰基",
+     "pred": "挟佃您浓轰基",
+     "r2": 1.0,
+     "blocks": 165,
+     "cols": 33
+    },
+    {
+     "text": "浙塞巢免碴藉",
+     "pred": "浙塞巢免碴藉",
+     "r2": 1.0,
+     "blocks": 198,
+     "cols": 33
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 16,
+   "block": 4,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 1.0,
+   "top5": 1.0,
+   "top15": 1.0,
+   "exact": 1.0,
+   "cols": 25,
+   "examples": [
+    {
+     "text": "辞症伪坤馅挑",
+     "pred": "辞症伪坤馅挑",
+     "r2": 1.0,
+     "blocks": 125,
+     "cols": 25
+    },
+    {
+     "text": "杨倦媳爽郡餐",
+     "pred": "杨倦媳爽郡餐",
+     "r2": 1.0,
+     "blocks": 100,
+     "cols": 25
+    },
+    {
+     "text": "甫份咕症乎息",
+     "pred": "甫份咕症乎息",
+     "r2": 1.0,
+     "blocks": 125,
+     "cols": 25
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 16,
+   "block": 5,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 0.9889,
+   "top5": 0.9944,
+   "top15": 1.0,
+   "exact": 0.9667,
+   "cols": 20,
+   "examples": [
+    {
+     "text": "倘弘戮页邦剐",
+     "pred": "倘弘戮页邦剐",
+     "r2": 1.0,
+     "blocks": 80,
+     "cols": 20
+    },
+    {
+     "text": "考值霍窥屠郭",
+     "pred": "考值霍窥屠郭",
+     "r2": 1.0,
+     "blocks": 80,
+     "cols": 20
+    },
+    {
+     "text": "淌粟仲藻笔壶",
+     "pred": "淌粟仲藻笔壶",
+     "r2": 1.0,
+     "blocks": 80,
+     "cols": 20
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 16,
+   "block": 6,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 0.8556,
+   "top5": 0.9167,
+   "top15": 0.9444,
+   "exact": 0.7,
+   "cols": 16,
+   "examples": [
+    {
+     "text": "祁酵慈铬力查",
+     "pred": "祁酵慈铬力查",
+     "r2": 1.0,
+     "blocks": 64,
+     "cols": 16
+    },
+    {
+     "text": "阳氮成雏马抬",
+     "pred": "阳氮成雏马抬",
+     "r2": 1.0,
+     "blocks": 68,
+     "cols": 17
+    },
+    {
+     "text": "兢唤观砷皇枢",
+     "pred": "兢唤观砷皇枢",
+     "r2": 1.0,
+     "blocks": 51,
+     "cols": 17
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 16,
+   "block": 7,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 0.6833,
+   "top5": 0.7222,
+   "top15": 0.7667,
+   "exact": 0.5333,
+   "cols": 14,
+   "examples": [
+    {
+     "text": "帮酵佑思趟芹",
+     "pred": "剐聊佑饶饶芹",
+     "r2": 0.9968,
+     "blocks": 42,
+     "cols": 14
+    },
+    {
+     "text": "毁弄莆丈昼芒",
+     "pred": "毁弄莆丈昼芒",
+     "r2": 1.0,
+     "blocks": 45,
+     "cols": 15
+    },
+    {
+     "text": "舞蜘宰涅辆宗",
+     "pred": "狮背吕贤桐杉",
+     "r2": 0.99653,
+     "blocks": 42,
+     "cols": 14
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 16,
+   "block": 9,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 0.1111,
+   "top5": 0.1444,
+   "top15": 0.25,
+   "exact": 0.0333,
+   "cols": 11,
+   "examples": [
+    {
+     "text": "薄害哆炒颖圃",
+     "pred": "壤砌祁问炬猎",
+     "r2": 0.9992,
+     "blocks": 22,
+     "cols": 11
+    },
+    {
+     "text": "模肌磁扦拆坑",
+     "pred": "侵东顿巧平水",
+     "r2": 0.99854,
+     "blocks": 22,
+     "cols": 11
+    },
+    {
+     "text": "磊粱茵狙动诺",
+     "pred": "凑词孕肃鸿戈",
+     "r2": 0.99827,
+     "blocks": 24,
+     "cols": 12
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 16,
+   "block": 12,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 0.0222,
+   "top5": 0.0444,
+   "top15": 0.0667,
+   "exact": 0.0,
+   "cols": 9,
+   "examples": [
+    {
+     "text": "廓橇粉署浆迈",
+     "pred": "痰铡究汤涧汀",
+     "r2": 0.99782,
+     "blocks": 27,
+     "cols": 9
+    },
+    {
+     "text": "遏饲恕论柠脯",
+     "pred": "动习闪儿入琼",
+     "r2": 0.99761,
+     "blocks": 27,
+     "cols": 9
+    },
+    {
+     "text": "圣玄载没蒲啄",
+     "pred": "专见稚汛瓮珐",
+     "r2": 0.99925,
+     "blocks": 18,
+     "cols": 9
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 16,
+   "block": 14,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 0.0222,
+   "top5": 0.0333,
+   "top15": 0.0833,
+   "exact": 0.0,
+   "cols": 7,
+   "examples": [
+    {
+     "text": "茁就暴址蛾秩",
+     "pred": "万伯沧允浸兰",
+     "r2": 0.99977,
+     "blocks": 14,
+     "cols": 7
+    },
+    {
+     "text": "寺投劫驴向初",
+     "pred": "米刹们钝飞买",
+     "r2": 0.99948,
+     "blocks": 16,
+     "cols": 8
+    },
+    {
+     "text": "积视绵列攀始",
+     "pred": "锌书杀口钡沾",
+     "r2": 0.99963,
+     "blocks": 16,
+     "cols": 8
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 18,
+   "block": 3,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 1.0,
+   "top5": 1.0,
+   "top15": 1.0,
+   "exact": 1.0,
+   "cols": 36,
+   "examples": [
+    {
+     "text": "锡擞氟劫淳乌",
+     "pred": "锡擞氟劫淳乌",
+     "r2": 1.0,
+     "blocks": 216,
+     "cols": 36
+    },
+    {
+     "text": "烟瓣椒咎仲碑",
+     "pred": "烟瓣椒咎仲碑",
+     "r2": 1.0,
+     "blocks": 259,
+     "cols": 37
+    },
+    {
+     "text": "骗市觉褥因埔",
+     "pred": "骗市觉褥因埔",
+     "r2": 1.0,
+     "blocks": 252,
+     "cols": 36
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 18,
+   "block": 4,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 1.0,
+   "top5": 1.0,
+   "top15": 1.0,
+   "exact": 1.0,
+   "cols": 28,
+   "examples": [
+    {
+     "text": "纷却屑哟窃兜",
+     "pred": "纷却屑哟窃兜",
+     "r2": 1.0,
+     "blocks": 140,
+     "cols": 28
+    },
+    {
+     "text": "扭收饮荒贺杠",
+     "pred": "扭收饮荒贺杠",
+     "r2": 1.0,
+     "blocks": 140,
+     "cols": 28
+    },
+    {
+     "text": "办俗褥敞沮骸",
+     "pred": "办俗褥敞沮骸",
+     "r2": 1.0,
+     "blocks": 168,
+     "cols": 28
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 18,
+   "block": 5,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 0.9889,
+   "top5": 0.9944,
+   "top15": 1.0,
+   "exact": 0.9667,
+   "cols": 22,
+   "examples": [
+    {
+     "text": "疆当厨垮酵缨",
+     "pred": "疆当厨吨懈缨",
+     "r2": 0.99239,
+     "blocks": 88,
+     "cols": 22
+    },
+    {
+     "text": "戍烈疤既猖志",
+     "pred": "戍烈疤既猖志",
+     "r2": 1.0,
+     "blocks": 110,
+     "cols": 22
+    },
+    {
+     "text": "坛才半纫器叙",
+     "pred": "坛才半纫器叙",
+     "r2": 1.0,
+     "blocks": 88,
+     "cols": 22
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 18,
+   "block": 6,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 0.9333,
+   "top5": 0.9556,
+   "top15": 0.9722,
+   "exact": 0.9,
+   "cols": 19,
+   "examples": [
+    {
+     "text": "锄忿帅羹渣疗",
+     "pred": "锄忿帅羹渣疗",
+     "r2": 1.0,
+     "blocks": 57,
+     "cols": 19
+    },
+    {
+     "text": "掠士鉴恭横跪",
+     "pred": "掠士鉴恭横跪",
+     "r2": 1.0,
+     "blocks": 76,
+     "cols": 19
+    },
+    {
+     "text": "澎症担搂镀更",
+     "pred": "刹郊洲味镀更",
+     "r2": 0.9914,
+     "blocks": 76,
+     "cols": 19
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 18,
+   "block": 7,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 0.7611,
+   "top5": 0.8444,
+   "top15": 0.8778,
+   "exact": 0.5667,
+   "cols": 16,
+   "examples": [
+    {
+     "text": "自恋职益盔套",
+     "pred": "吉寺四业冠食",
+     "r2": 0.99199,
+     "blocks": 64,
+     "cols": 16
+    },
+    {
+     "text": "入娃循遮翌唇",
+     "pred": "入娃循遮翌唇",
+     "r2": 1.0,
+     "blocks": 68,
+     "cols": 17
+    },
+    {
+     "text": "旱埋辨蔽玉捐",
+     "pred": "旱埋辨蔽玉捐",
+     "r2": 1.0,
+     "blocks": 64,
+     "cols": 16
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 18,
+   "block": 9,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 0.5222,
+   "top5": 0.6056,
+   "top15": 0.6333,
+   "exact": 0.4,
+   "cols": 13,
+   "examples": [
+    {
+     "text": "贡师根暑胡啥",
+     "pred": "贡师域哦退啥",
+     "r2": 0.999,
+     "blocks": 39,
+     "cols": 13
+    },
+    {
+     "text": "肪翻达他妻损",
+     "pred": "肪翻达他妻损",
+     "r2": 1.0,
+     "blocks": 39,
+     "cols": 13
+    },
+    {
+     "text": "捎搂代是标剃",
+     "pred": "捎搂代是标剃",
+     "r2": 1.0,
+     "blocks": 39,
+     "cols": 13
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 18,
+   "block": 12,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 0.05,
+   "top5": 0.1167,
+   "top15": 0.1556,
+   "exact": 0.0,
+   "cols": 10,
+   "examples": [
+    {
+     "text": "裴刹藉竿烂衷",
+     "pred": "莉沏茂绊寸抡",
+     "r2": 0.99954,
+     "blocks": 20,
+     "cols": 10
+    },
+    {
+     "text": "煽干苫雍钟矾",
+     "pred": "嫡不译堂律花",
+     "r2": 0.999,
+     "blocks": 20,
+     "cols": 10
+    },
+    {
+     "text": "潞资虾密送氨",
+     "pred": "诈归介州士岔",
+     "r2": 0.99875,
+     "blocks": 20,
+     "cols": 10
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 18,
+   "block": 14,
+   "trials": 30,
+   "nchar": 6,
+   "alignment": "known",
+   "top1": 0.0444,
+   "top5": 0.0778,
+   "top15": 0.1167,
+   "exact": 0.0,
+   "cols": 9,
+   "examples": [
+    {
+     "text": "缄凸暂舆芹悠",
+     "pred": "械幻漫玉字诉",
+     "r2": 0.99964,
+     "blocks": 27,
+     "cols": 9
+    },
+    {
+     "text": "具唆雾坦骡宣",
+     "pred": "诵卡秸沛淆吝",
+     "r2": 0.99897,
+     "blocks": 27,
+     "cols": 9
+    },
+    {
+     "text": "癸姆坎价裙诵",
+     "pred": "癸喇蚀今郴相",
+     "r2": 0.99974,
+     "blocks": 27,
+     "cols": 9
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 14,
+   "block": 5,
+   "trials": 8,
+   "nchar": 6,
+   "alignment": "searched",
+   "top1": 0.8542,
+   "top5": 0.9167,
+   "exact": 0.625,
+   "examples": [
+    {
+     "text": "鳞猴鸿烃宴枉",
+     "pred": "鳞猴鸿烃遍芍",
+     "r2": 0.99527
+    },
+    {
+     "text": "帽瘩痒痹羌舜",
+     "pred": "帽瘩痒痹羌舜",
+     "r2": 1.0
+    },
+    {
+     "text": "括卖已凛股蕉",
+     "pred": "括假己凛股蕉",
+     "r2": 0.9982
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 14,
+   "block": 7,
+   "trials": 8,
+   "nchar": 6,
+   "alignment": "searched",
+   "top1": 0.4792,
+   "top5": 0.5625,
+   "exact": 0.375,
+   "examples": [
+    {
+     "text": "鳞猴鸿烃宴枉",
+     "pred": "摸喉鸿泛猖乏",
+     "r2": 0.99696
+    },
+    {
+     "text": "暖帽瘩痒痹羌",
+     "pred": "璃朋澳枣雹佰",
+     "r2": 0.9991
+    },
+    {
+     "text": "检括卖已凛股",
+     "pred": "检括卖已凛股",
+     "r2": 1.0
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 14,
+   "block": 9,
+   "trials": 8,
+   "nchar": 6,
+   "alignment": "searched",
+   "top1": 0.0625,
+   "top5": 0.125,
+   "exact": 0.0,
+   "examples": [
+    {
+     "text": "鳞猴鸿烃宴枉",
+     "pred": "边全讨止丝太",
+     "r2": 0.99776
+    },
+    {
+     "text": "帽瘩痒痹羌舜",
+     "pred": "邻顶胡毛讲泼",
+     "r2": 0.99883
+    },
+    {
+     "text": "括卖已凛股蕉",
+     "pred": "括溉尤涸驰颅",
+     "r2": 0.99968
+    }
+   ]
+  },
+  {
+   "font": "msyh.ttc",
+   "size": 14,
+   "block": 12,
+   "trials": 8,
+   "nchar": 6,
+   "alignment": "searched",
+   "top1": 0.0,
+   "top5": 0.0,
+   "exact": 0.0,
+   "examples": [
+    {
+     "text": "鳞猴鸿烃宴枉",
+     "pred": "岭扎七为众八",
+     "r2": 0.99914
+    },
+    {
+     "text": "暖帽瘩痒痹羌",
+     "pred": "碴洼溶勾说泣",
+     "r2": 0.99977
+    },
+    {
+     "text": "检括卖已凛股",
+     "pred": "措魏骚渣谰瞩",
+     "r2": 0.99998
+    }
+   ]
+  }
+ ]
+}
