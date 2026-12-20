@@ -1,0 +1,64 @@
+font,file,platform_hint,size,block,trials,nchar,top1,top5,exact
+Microsoft YaHei,msyh.ttc,Windows WeChat,14,3,20,6,1.0,1.0,1.0
+Microsoft YaHei,msyh.ttc,Windows WeChat,14,4,20,6,1.0,1.0,1.0
+Microsoft YaHei,msyh.ttc,Windows WeChat,14,5,20,6,0.9083,0.925,0.75
+Microsoft YaHei,msyh.ttc,Windows WeChat,14,6,20,6,0.5667,0.6667,0.4
+Microsoft YaHei,msyh.ttc,Windows WeChat,14,7,20,6,0.575,0.6417,0.5
+Microsoft YaHei,msyh.ttc,Windows WeChat,14,9,20,6,0.025,0.05,0.0
+Microsoft YaHei,msyh.ttc,Windows WeChat,14,12,20,6,0.0,0.0167,0.0
+Microsoft YaHei Bold,msyhbd.ttc,Windows,14,3,20,6,1.0,1.0,1.0
+Microsoft YaHei Bold,msyhbd.ttc,Windows,14,4,20,6,1.0,1.0,1.0
+Microsoft YaHei Bold,msyhbd.ttc,Windows,14,5,20,6,0.9667,0.975,0.9
+Microsoft YaHei Bold,msyhbd.ttc,Windows,14,6,20,6,0.7667,0.8583,0.5
+Microsoft YaHei Bold,msyhbd.ttc,Windows,14,7,20,6,0.625,0.725,0.55
+Microsoft YaHei Bold,msyhbd.ttc,Windows,14,9,20,6,0.0833,0.1167,0.0
+Microsoft YaHei Bold,msyhbd.ttc,Windows,14,12,20,6,0.0,0.0083,0.0
+Microsoft YaHei Light,msyhl.ttc,Windows,14,3,20,6,1.0,1.0,1.0
+Microsoft YaHei Light,msyhl.ttc,Windows,14,4,20,6,1.0,1.0,1.0
+Microsoft YaHei Light,msyhl.ttc,Windows,14,5,20,6,0.8333,0.8667,0.6
+Microsoft YaHei Light,msyhl.ttc,Windows,14,6,20,6,0.6833,0.8,0.4
+Microsoft YaHei Light,msyhl.ttc,Windows,14,7,20,6,0.525,0.6833,0.35
+Microsoft YaHei Light,msyhl.ttc,Windows,14,9,20,6,0.025,0.075,0.0
+Microsoft YaHei Light,msyhl.ttc,Windows,14,12,20,6,0.0,0.0333,0.0
+SimHei,simhei.ttf,Windows,14,3,20,6,1.0,1.0,1.0
+SimHei,simhei.ttf,Windows,14,4,20,6,0.9833,0.9917,0.95
+SimHei,simhei.ttf,Windows,14,5,20,6,0.8583,0.9,0.65
+SimHei,simhei.ttf,Windows,14,6,20,6,0.5583,0.6917,0.35
+SimHei,simhei.ttf,Windows,14,7,20,6,0.35,0.4333,0.25
+SimHei,simhei.ttf,Windows,14,9,20,6,0.0667,0.1333,0.0
+SimHei,simhei.ttf,Windows,14,12,20,6,0.0333,0.0417,0.0
+DengXian,Deng.ttf,Windows Office,14,3,20,6,1.0,1.0,1.0
+DengXian,Deng.ttf,Windows Office,14,4,20,6,0.9833,1.0,0.95
+DengXian,Deng.ttf,Windows Office,14,5,20,6,0.8333,0.8583,0.65
+DengXian,Deng.ttf,Windows Office,14,6,20,6,0.525,0.6333,0.3
+DengXian,Deng.ttf,Windows Office,14,7,20,6,0.6083,0.6833,0.5
+DengXian,Deng.ttf,Windows Office,14,9,20,6,0.1667,0.2083,0.0
+DengXian,Deng.ttf,Windows Office,14,12,20,6,0.0083,0.025,0.0
+SimSun (serif),simsun.ttc,Windows,14,3,20,6,1.0,1.0,1.0
+SimSun (serif),simsun.ttc,Windows,14,4,20,6,0.95,0.9583,0.85
+SimSun (serif),simsun.ttc,Windows,14,5,20,6,0.8167,0.8667,0.55
+SimSun (serif),simsun.ttc,Windows,14,6,20,6,0.6083,0.6833,0.2
+SimSun (serif),simsun.ttc,Windows,14,7,20,6,0.4333,0.5167,0.3
+SimSun (serif),simsun.ttc,Windows,14,9,20,6,0.1833,0.2667,0.0
+SimSun (serif),simsun.ttc,Windows,14,12,20,6,0.025,0.0417,0.0
+STXihei,STXIHEI.TTF,macOS-style heiti (stand-in),14,3,20,6,1.0,1.0,1.0
+STXihei,STXIHEI.TTF,macOS-style heiti (stand-in),14,4,20,6,1.0,1.0,1.0
+STXihei,STXIHEI.TTF,macOS-style heiti (stand-in),14,5,20,6,0.875,0.9333,0.75
+STXihei,STXIHEI.TTF,macOS-style heiti (stand-in),14,6,20,6,0.6917,0.775,0.35
+STXihei,STXIHEI.TTF,macOS-style heiti (stand-in),14,7,20,6,0.7,0.7083,0.6
+STXihei,STXIHEI.TTF,macOS-style heiti (stand-in),14,9,20,6,0.0833,0.15,0.0
+STXihei,STXIHEI.TTF,macOS-style heiti (stand-in),14,12,20,6,0.0,0.0,0.0
+Adobe Heiti Std,AdobeHeitiStd-Regular.otf,Adobe,14,3,20,6,1.0,1.0,1.0
+Adobe Heiti Std,AdobeHeitiStd-Regular.otf,Adobe,14,4,20,6,1.0,1.0,1.0
+Adobe Heiti Std,AdobeHeitiStd-Regular.otf,Adobe,14,5,20,6,0.925,0.975,0.8
+Adobe Heiti Std,AdobeHeitiStd-Regular.otf,Adobe,14,6,20,6,0.6833,0.7583,0.4
+Adobe Heiti Std,AdobeHeitiStd-Regular.otf,Adobe,14,7,20,6,0.4833,0.5917,0.4
+Adobe Heiti Std,AdobeHeitiStd-Regular.otf,Adobe,14,9,20,6,0.1917,0.2333,0.0
+Adobe Heiti Std,AdobeHeitiStd-Regular.otf,Adobe,14,12,20,6,0.0167,0.0583,0.0
+Arial Unicode MS,ARIALUNI.TTF,cross-platform,14,3,20,6,1.0,1.0,1.0
+Arial Unicode MS,ARIALUNI.TTF,cross-platform,14,4,20,6,1.0,1.0,1.0
+Arial Unicode MS,ARIALUNI.TTF,cross-platform,14,5,20,6,0.825,0.85,0.7
+Arial Unicode MS,ARIALUNI.TTF,cross-platform,14,6,20,6,0.7333,0.8,0.5
+Arial Unicode MS,ARIALUNI.TTF,cross-platform,14,7,20,6,0.6333,0.675,0.5
+Arial Unicode MS,ARIALUNI.TTF,cross-platform,14,9,20,6,0.0833,0.15,0.0
+Arial Unicode MS,ARIALUNI.TTF,cross-platform,14,12,20,6,0.0,0.0167,0.0

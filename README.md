@@ -1,19 +1,21 @@
 # MosaicLeak
 
+**English** | [简体中文](README.zh-CN.md)
+
 **How much Chinese text survives a pixelation mosaic?** A reproducible benchmark and toolkit that measures what a mosaic actually hides — and shows why a high fit score is not a recovered message.
 
 <p align="center">
-  <img src="results/figures/boundary_curve.png" alt="Accuracy vs mosaic block size" width="760">
+  <img src="results/figures/safety_boundary.png" alt="Mosaic safety boundary: larger blocks are safer, larger text is riskier" width="820">
 </p>
 
-> Microsoft YaHei 14 px, 6 random GB2312 level-1 hanzi per line, 30 lines per block size, exact B×B block-mean mosaic. The decoder knows the exact pen position (best case). Raw numbers: [`results/benchmark.csv`](results/benchmark.csv).
+> The safety boundary at a glance. Microsoft YaHei 14 px, 6 random GB2312 level-1 hanzi per line, 30 lines per setting, exact B×B block-mean mosaic; the decoder knows the exact pen position (best case). The right panel is the full font-size × block-size grid. Raw numbers: [`results/benchmark.csv`](results/benchmark.csv).
 
 **TL;DR**
 
 - **≤ 5 px blocks:** pixelation leaks almost everything — 100% per-character accuracy at 3 px, 90% at 5 px.
 - **7 px blocks:** coin flip — ~52% per-character, only 10/30 lines recovered completely.
 - **9 px blocks:** **6% per-character, 0/30 lines exact** — about as good as guessing.
-- **≥ 12 px blocks:** nothing survives.
+- **≥ 12 px blocks:** nothing survives — *for 12–14 px text*. Larger fonts survive larger blocks (18 px text at 9 px blocks: still 52%).
 - And the fit score lies: at 9 px, six different font/size combinations all reach **R² > 0.995** for the same mosaic while producing six different, all-wrong "answers". See [the R² trap](docs/how-it-works.md#the-r2-trap).
 
 ---
@@ -26,7 +28,8 @@ This repository packages that experiment:
 
 | | |
 |---|---|
-| **Benchmark** | [`benchmarks/run_benchmark.py`](benchmarks/run_benchmark.py) — synthetic text, exact block-mean mosaics, accuracy vs block size / font size / alignment knowledge. |
+| **Benchmark** | [`benchmarks/run_benchmark.py`](benchmarks/run_benchmark.py) — synthetic text, exact block-mean mosaics, accuracy vs block size / font size / alignment knowledge; plus [`make_safety_boundary.py`](benchmarks/make_safety_boundary.py) for the headline figure. |
+| **Font sweep** | [`benchmarks/font_sweep.py`](benchmarks/font_sweep.py) — nine Windows CJK fonts at 14 px (YaHei regular/bold/light, SimHei, DengXian, SimSun, STXihei, Adobe Heiti, Arial Unicode); PingFang SC / Noto Sans CJK / WenQuanYi are listed and measured automatically when installed. |
 | **Toolkit** | [`mosaic_recover/`](mosaic_recover/) — detect mosaic rectangles, render glyph templates, beam-search decode with a physical contrast constraint. Only `numpy` + `Pillow`. |
 | **Negative results** | [`docs/negative-results.md`](docs/negative-results.md) — two real screenshots (light and dark mode) that were *not* recovered, and why. |
 | **Defense** | [`docs/defense.md`](docs/defense.md) — what to do instead of mosaicking. |
@@ -43,6 +46,10 @@ python -m mosaic_recover demo --block 3,5,7,9,12
 # reproduce the benchmark + figures (takes ~4 min on a laptop)
 python benchmarks/run_benchmark.py --trials 30 --sizes 12,14,16,18 --blocks 3,4,5,6,7,9,12,14
 python benchmarks/make_r2_trap.py
+python benchmarks/make_safety_boundary.py
+
+# font sweep: 9 fonts x 7 block sizes, 14 px, 20 lines/setting (~2 min)
+python benchmarks/font_sweep.py --trials 20 --blocks 3,4,5,6,7,9,12 --size 14
 
 # tests without pytest installed
 python tests/run_tests.py
@@ -109,6 +116,24 @@ Exact block-mean mosaic of random 6-character GB2312 level-1 lines; Microsoft Ya
   <img src="results/figures/examples.png" alt="Original vs mosaic at 3/5/7/9/12 px" width="520">
 </p>
 
+### Font sweep (14 px, same conditions)
+
+Does the chat font change the boundary? Nine fonts available on Windows were measured with the same protocol (20 lines per setting). Full data: [`results/font_sweep.csv`](results/font_sweep.csv); figure: [`results/figures/font_sweep.png`](results/figures/font_sweep.png).
+
+| Font | Platform hint | 3 px | 5 px | 7 px | 9 px | 12 px |
+|---|---|---:|---:|---:|---:|---:|
+| Microsoft YaHei | Windows WeChat | 100% | 90.8% | 57.5% | 2.5% | 0% |
+| Microsoft YaHei Bold | Windows | 100% | 96.7% | 62.5% | 8.3% | 0% |
+| Microsoft YaHei Light | Windows | 100% | 83.3% | 52.5% | 2.5% | 0% |
+| SimHei | Windows | 100% | 85.8% | 35.0% | 6.7% | 3.3% |
+| DengXian | Windows Office | 100% | 83.3% | 60.8% | 16.7% | 0.8% |
+| SimSun (serif) | Windows | 100% | 81.7% | 43.3% | 18.3% | 2.5% |
+| STXihei | macOS-style heiti stand-in | 100% | 87.5% | 70.0% | 8.3% | 0% |
+| Adobe Heiti Std | Adobe | 100% | 92.5% | 48.3% | 19.2% | 1.7% |
+| Arial Unicode MS | cross-platform | 100% | 82.5% | 63.3% | 8.3% | 0% |
+
+**Takeaway:** heavier or wider strokes help a little (9 px: 2.5% → up to 19.2%), but **no font turns 9 px blocks + 14 px text from "unusable" into "recovered"** — the best is still under 20% per character and 0/20 lines exact. The decisive factor is the block-size-to-font-size ratio, not the typeface. PingFang SC, Noto Sans CJK and WenQuanYi are already in the candidate list; install them on your machine and `font_sweep.py` will include them automatically (see [`CONTRIBUTING.md`](CONTRIBUTING.md)).
+
 ## What we tested on real screenshots (and did not recover)
 
 Two real WeChat screenshots were tested and **neither could be reliably recovered**; see [`docs/negative-results.md`](docs/negative-results.md). They are not included in this repository (privacy).
@@ -144,9 +169,10 @@ Gaussian blur and semi-transparent strokes are also recoverable (deconvolution /
 
 ```
 mosaic_recover/      toolkit: regions.py, engine.py, synthetic.py, cli.py
-benchmarks/          run_benchmark.py (full grid + figures), make_r2_trap.py
-results/             benchmark.csv / _summary.json / figures/*.png
-tests/               test_engine.py + run_tests.py (pytestOptional)
+benchmarks/          run_benchmark.py (full grid + figures), font_sweep.py (9 fonts),
+                     make_r2_trap.py, make_safety_boundary.py
+results/             benchmark.csv / _summary.json / font_sweep.csv / figures/*.png
+tests/               test_engine.py + run_tests.py (no pytest needed)
 docs/                how-it-works.md, negative-results.md, defense.md
 examples/            demo images generated purely from synthetic text
 ```
@@ -158,6 +184,8 @@ This is a **measurement and education** project: to quantify how much informatio
 ## 中文简介
 
 **MosaicLeak** 量化“像素化马赛克到底还剩下多少信息”。对合成中文文本做精确 B×B 块平均马赛克后，用字形模板匹配 + 束搜索还原：块 ≤5 px 几乎可逐字还原，7 px 约一半，**9 px 时逐字仅 6%、整句 0/30**，≥12 px 归零。并给出“R² 陷阱”演示：同一张 9 px 马赛克在多种字体下都能拟合到 R²>0.995，却给出八个互不相同、全部错误的“答案”。仓库还记录了两张真实微信截图（浅色 / 深色）**未能还原**的负结果。防护请用不透明纯色块或直接裁剪，不要再用马赛克。
+
+完整中文版：[**README.zh-CN.md**](README.zh-CN.md) · 安全边界图：[safety_boundary.png](results/figures/safety_boundary.png) · 字体扫描：[font_sweep.csv](results/font_sweep.csv)
 
 ## License
 
